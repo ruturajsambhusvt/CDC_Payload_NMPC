@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<title>Safety-Critical Centralized Nonlinear MPC for Cooperative Payload Transportation by Two Quadrupedal Robots</title>
+<meta name="description" content="Project page with paper and video for “Safety-Critical Centralized Nonlinear MPC for Cooperative Payload Transportation by Two Quadrupedal Robots” (Sambhus, Zeng, Mehta, Kim, Akbari Hamed, IEEE CDC 2026).">
+<link rel="canonical" href="https://ruturajsambhusvt.github.io/CDC_Payload_NMPC/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Safety-Critical Centralized Nonlinear MPC for Cooperative Payload Transportation by Two Quadrupedal Robots">
+<meta property="og:description" content="IEEE Conference on Decision and Control (CDC), 2026. Paper and video.">
+<meta property="og:url" content="https://ruturajsambhusvt.github.io/CDC_Payload_NMPC/">
+<meta property="og:image" content="https://ruturajsambhusvt.github.io/CDC_Payload_NMPC/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Google Scholar -->
+<meta name="citation_title" content="Safety-Critical Centralized Nonlinear MPC for Cooperative Payload Transportation by Two Quadrupedal Robots">
+<meta name="citation_author" content="Sambhus, Ruturaj S.">
+<meta name="citation_author" content="Zeng, Yicheng">
+<meta name="citation_author" content="Mehta, Kapi Ketan">
+<meta name="citation_author" content="Kim, Jeeseop">
+<meta name="citation_author" content="Akbari Hamed, Kaveh">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_conference_title" content="IEEE Conference on Decision and Control (CDC)">
+<meta name="citation_arxiv_id" content="2604.03200">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "Safety-Critical Centralized Nonlinear MPC for Cooperative Payload Transportation by Two Quadrupedal Robots",
+ "name": "Safety-Critical Centralized Nonlinear MPC for Cooperative Payload Transportation by Two Quadrupedal Robots",
+ "author": [
+  {"@type": "Person", "name": "Ruturaj S. Sambhus"},
+  {"@type": "Person", "name": "Yicheng Zeng"},
+  {"@type": "Person", "name": "Kapi Ketan Mehta"},
+  {"@type": "Person", "name": "Jeeseop Kim"},
+  {"@type": "Person", "name": "Kaveh Akbari Hamed"}
+ ],
+ "datePublished": "2026",
+ "isPartOf": {"@type": "Event", "name": "IEEE Conference on Decision and Control (CDC) 2026"},
+ "url": "https://ruturajsambhusvt.github.io/CDC_Payload_NMPC/",
+ "image": "https://ruturajsambhusvt.github.io/CDC_Payload_NMPC/assets/img/og.jpg",
+ "sameAs": ["https://arxiv.org/abs/2604.03200"]
+}
+</script>
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+
+<nav class="bar" aria-label="Page sections">
+  <div class="wrap">
+    <a class="bar-home" href="#top">Centralized NMPC Transport</a>
+    <ul>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#experiments">Experiments</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#cite">Cite</a></li>
+    </ul>
+    <button class="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ───────────── Header ───────────── -->
+<header class="hero wrap">
+  <div class="hero-text">
+    <p class="venue">IEEE Conference on Decision and Control (CDC), 2026</p>
+    <h1>Safety-Critical Centralized Nonlinear MPC for Cooperative Payload Transportation by Two <span class="nb">Quadrupedal Robots</span></h1>
+    <p class="authors">
+      <span>Ruturaj S. Sambhus<sup>1</sup></span>
+      <span>Yicheng Zeng<sup>1</sup></span>
+      <span>Kapi Ketan Mehta<sup>1</sup></span>
+      <span>Jeeseop Kim<sup>2</sup></span>
+      <span>Kaveh Akbari Hamed<sup>1</sup></span>
+    </p>
+    <p class="affil">
+      <sup>1</sup> Mechanical Engineering, Virginia Tech<br>
+      <sup>2</sup> The University of Texas at El Paso
+    </p>
+    <div class="links">
+      <a class="btn primary" href="https://arxiv.org/abs/2604.03200">Paper (arXiv)</a>
+      <a class="btn" href="https://arxiv.org/pdf/2604.03200">PDF</a>
+      <a class="btn" href="#video">Video</a>
+    </div>
+  </div>
+
+  <figure class="hero-fig">
+    <img src="assets/img/hero.jpg" width="1920" height="1440" alt="Overhead time-lapse of two Go2 robots joined by a rigid bar with a blue payload basket, turning between cardboard tubes.">
+    <figcaption>Two Go2 robots carry a shared payload between the obstacles. The controller turns the robots and the payload to fit through. Time-lapse from the paper.</figcaption>
+  </figure>
+</header>
+
+<!-- ───────────── Summary ───────────── -->
+<section class="wrap summary" aria-label="Summary">
+  <p class="lede">Two quadrupeds and the payload they carry are modeled as three rigid bodies held together by holonomic constraints. One nonlinear MPC plans all three at 60&nbsp;Hz, keeps the interaction wrenches as decision variables, and enforces obstacle avoidance for the robots and the payload with higher-order control barrier functions.</p>
+  <details>
+    <summary>Read the abstract</summary>
+    <p>This paper presents a safety-critical centralized nonlinear model predictive control (NMPC) framework for cooperative payload transportation by two quadrupedal robots. The interconnected robot–payload system is modeled as a discrete-time nonlinear differential–algebraic system, capturing the coupled dynamics through holonomic constraints and interaction wrenches. To ensure safety in complex environments, we develop a control barrier function (CBF)-based NMPC formulation that enforces collision avoidance constraints for both the robots and the payload. The proposed approach retains the interaction wrenches as decision variables, resulting in a structured DAE-constrained optimal control problem that enables efficient real-time implementation. The effectiveness of the algorithm is validated through extensive hardware experiments on two Unitree Go2 platforms performing cooperative payload transportation in cluttered environments under mass and inertia uncertainty and external push disturbances.</p>
+  </details>
+
+  <dl class="keys">
+    <div><dt>Robots</dt><dd>2 Unitree Go2, 15 kg each</dd></div>
+    <div><dt>NMPC rate</dt><dd>60 Hz, about 11 ms per solve</dd></div>
+    <div><dt>Heaviest payload</dt><dd>11.2 kg, not modeled</dd></div>
+    <div><dt>Obstacles</dt><dd>6, avoided by robots and payload</dd></div>
+  </dl>
+
+  <figure class="mass">
+    <figcaption>Payload against the mass of one Go2, drawn to scale. The controller always assumes 5 kg.</figcaption>
+    <dl>
+      <div class="row"><dt>One Go2</dt><dd><span class="seg base" style="--kg:15">Go2 15 kg</span><b>15 kg</b></dd></div>
+      <div class="row"><dt>Nominal payload</dt><dd><span class="seg load" style="--kg:5">5 kg</span><b>33%</b></dd></div>
+      <div class="row"><dt>Unmodeled payload</dt><dd><span class="seg load2" style="--kg:11.2">11.2 kg</span><b>75%</b></dd></div>
+      <div class="row"><dt>Earlier convex MPC</dt><dd><span class="seg base" style="--kg:8.25"></span><b>about 55%</b></dd></div>
+    </dl>
+  </figure>
+  <p class="note">The earlier result is the two-robot convex MPC of <a href="https://doi.org/10.1109/TRO.2023.3319896">Kim et al. (T-RO 2023)</a>, which models two rigid bodies and no payload.</p>
+</section>
+
+<!-- ───────────── Video ───────────── -->
+<section id="video" class="band">
+  <div class="wrap">
+    <h2>Video</h2>
+    <button class="yt" type="button" data-yt="tsVo09eszCo" data-title="Supplementary video" aria-label="Play the supplementary video">
+      <img src="assets/img/video-poster.jpg" width="1280" height="720" alt="" loading="lazy">
+      <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
+    <p class="note">Experiment video of the paper. <a href="https://youtu.be/tsVo09eszCo">Watch on YouTube</a>.</p>
+  </div>
+</section>
+
+<!-- ───────────── Experiments ───────────── -->
+<section id="experiments" class="wrap">
+  <h2>Hardware experiments</h2>
+  <p class="sub">The robots and the payload follow reference trajectories at 0.3&nbsp;m/s past six cardboard tubes. A rigid bar joins each robot to the payload basket: it locks translation, roll and pitch, and leaves yaw free. State estimation runs on the robots' own sensors, without motion capture. Clips are cut from the video above and play at its speed.</p>
+
+  <div class="grid3 top">
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/exp1-top.jpg" width="830" height="520" src="assets/video/exp1-top.mp4"></video>
+      <figcaption><b>Experiment 1: 5 kg</b> The nominal payload, a third of a Go2's mass, with a 0.5 m safety margin.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/exp2-top.jpg" width="830" height="520" src="assets/video/exp2-top.mp4"></video>
+      <figcaption><b>Experiment 2: 11.2 kg</b> Extra mass on the basket brings the payload to 75% of a Go2. The model still assumes 5 kg.</figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/exp3-top.jpg" width="830" height="520" src="assets/video/exp3-top.mp4"></video>
+      <figcaption><b>Experiment 3: 11.2 kg and pushes</b> A bystander also pushes one of the robots.</figcaption>
+    </figure>
+  </div>
+
+  <div class="pair even side">
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/exp1-side.jpg" width="830" height="360" src="assets/video/exp1-side.mp4"></video>
+      <figcaption><b>Experiment 1, side view</b></figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/exp3-side.jpg" width="830" height="360" src="assets/video/exp3-side.mp4"></video>
+      <figcaption><b>Experiment 3, side view</b></figcaption>
+    </figure>
+  </div>
+
+  <h3 class="team">Experiment 4: other obstacle layouts</h3>
+  <div class="pair even">
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/layout-a.jpg" width="604" height="440" src="assets/video/layout-a.mp4"></video>
+      <figcaption><b>Layout 1</b></figcaption>
+    </figure>
+    <figure>
+      <video muted loop playsinline preload="none" poster="assets/video/layout-b.jpg" width="604" height="440" src="assets/video/layout-b.mp4"></video>
+      <figcaption><b>Layout 2</b></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────── Method ───────────── -->
+<section id="method" class="band">
+  <div class="wrap">
+    <h2>Method</h2>
+    <p class="sub">The two robots and the payload form an open chain of three single rigid bodies. The payload has no contact with the ground, so it moves only through the interaction wrenches λ<sup>1L</sup> and λ<sup>2L</sup>. Keeping those wrenches as decision variables, instead of solving for them, keeps the optimal control problem structured and fast.</p>
+
+    <div class="scroll"><img class="fig overview" src="assets/img/overview.jpg" width="2400" height="438" alt="Layered control. A high-level CBF-based centralized NMPC for the interconnected rigid bodies runs at 60 Hz and sends optimal ground reaction forces to two low-level nonlinear whole-body controllers at 500 Hz, one per robot." loading="lazy"></div>
+
+    <div class="figs2">
+      <figure>
+        <img class="fig" src="assets/img/srb-model.webp" width="2000" height="1413" alt="Diagram of two quadrupeds and a payload box, each with a center of mass, joined by holonomic constraints with interaction wrenches at the connections and ground reaction forces at the feet." loading="lazy">
+        <figcaption>Three rigid bodies, two holonomic constraints φ<sup>1L</sup> = φ<sup>2L</sup> = 0, and the interaction wrenches λ<sup>1L</sup>, λ<sup>2L</sup>.</figcaption>
+      </figure>
+      <figure>
+        <img class="fig" src="assets/img/coupling.jpg" width="1089" height="542" alt="Photo of the two Go2 robots with the rigid bar and blue basket mounted between them." loading="lazy">
+        <figcaption>The coupling: translation, roll and pitch are rigid, yaw is free. Extra mass goes in the basket.</figcaption>
+      </figure>
+    </div>
+
+    <div class="models">
+      <article>
+        <h3>Rigid-body dynamics</h3>
+        <p>The same 12-state model for each robot and the payload. Robots are driven by foot forces and the wrenches, the payload by the wrenches alone.</p>
+        $$\begin{aligned}\ddot p^{i}&=\tfrac{1}{m^{i}}f^{i,\mathrm{net}}-g_0\\ \dot\omega^{i}&=(I^{i})^{-1}\big(\tau^{i,\mathrm{net}}-\mathbb S(\omega^{i})I^{i}\omega^{i}\big)\end{aligned}$$
+      </article>
+      <article class="couple">
+        <h3>Holonomic coupling</h3>
+        <p>Five constraints per robot, three in translation and two in roll and pitch, enforced at the acceleration level.</p>
+        $$\ddot\varphi^{i\mathrm L}\big(x^{i},x^{\mathrm L},u^{i},\lambda^{1\mathrm L},\lambda^{2\mathrm L}\big)=0$$
+      </article>
+      <article>
+        <h3>Obstacle safety</h3>
+        <p>A relative-degree-two discrete HOCBF for every robot, the payload and every obstacle, with \(h=\lVert g(x^{i})-o^{\ell}\rVert-d_{\mathrm{th}}\).</p>
+        $$\psi^{i,\ell}_{2}(x,u)\ge 0,\quad \alpha_1(s)=0.4s,\ \alpha_2(s)=0.04s$$
+      </article>
+    </div>
+
+    <h3>Centralized NMPC</h3>
+    <div class="scroll eq">
+      $$\begin{aligned}\min_{x(\cdot),\,u(\cdot)}\quad & \textstyle\sum_{i=1,2} J^{i}\big(x^{i}(\cdot),u^{i}(\cdot)\big)+J^{\mathrm L}\big(x^{\mathrm L}(\cdot),\lambda^{\mathrm L}(\cdot)\big)\\ \text{s.t.}\quad & x^{i}_{k+1}=f^{i}\big(x^{i}_{k},u^{i}_{k},\lambda^{i\mathrm L}_{k}\big),\qquad x^{\mathrm L}_{k+1}=f^{\mathrm L}\big(x^{\mathrm L}_{k},\lambda^{\mathrm L}_{k}\big)\\ & \ddot\varphi\big(x^{i}_{k},x^{\mathrm L}_{k},u^{i}_{k},\lambda^{\mathrm L}_{k}\big)=0,\qquad \psi^{i,\ell}_{2}(x_{k},u_{k})\ge 0\ \ \forall i,\ell\\ & u^{i}_{k}\in\mathcal{FC},\qquad k=0,\dots,N-1\end{aligned}$$
+    </div>
+
+    <dl class="specs">
+      <div><dt>NMPC rate</dt><dd>60 Hz</dd></div>
+      <div><dt>Horizon</dt><dd>N = 8, T<sub>s</sub> = 16.67 ms</dd></div>
+      <div><dt>Decision variables</dt><dd>596</dd></div>
+      <div><dt>Solver</dt><dd>CasADi + IPOPT, at most 10 iterations, warm-started</dd></div>
+      <div><dt>Whole-body controllers</dt><dd>QP, 500 Hz, one per robot</dd></div>
+      <div><dt>Safety margin</dt><dd>d<sub>th</sub> = 0.5 m (Exp. 1), 0.6 m (Exp. 2, 3)</dd></div>
+      <div><dt>State estimation</dt><dd>Encoders, IMU and kinematics; payload pose from the two robots; no motion capture</dd></div>
+      <div><dt>Computer</dt><dd>Offboard Intel i9-14900KF, 64 GB</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ───────────── Results ───────────── -->
+<section id="results" class="wrap">
+  <h2>Results</h2>
+
+  <h3>Solve time</h3>
+  <p class="sub">Mean NLP solve time with one standard deviation for the three experiments. All fit well inside the 16.67 ms sampling period.</p>
+  <div class="solve one" id="solve" role="img" aria-label="Bar chart of mean NMPC solve time: Experiment 1, 11.42 ms; Experiment 2, 11.56 ms; Experiment 3, 11.45 ms. The sampling period is 16.67 ms.">
+    <div class="plot">
+      <div class="deadline" style="--ms:16.67"><span>16.67 ms period</span></div>
+      <div class="grp"><b>Exp. 1</b>
+        <div class="sbar dist" style="--ms:11.42;--sd:0.6" tabindex="0" data-tip="Experiment 1, 5 kg payload|11.42 ± 0.60 ms|596 decision variables"><span>11.42</span></div>
+      </div>
+      <div class="grp"><b>Exp. 2</b>
+        <div class="sbar dist" style="--ms:11.56;--sd:0.42" tabindex="0" data-tip="Experiment 2, 11.2 kg payload|11.56 ± 0.42 ms|596 decision variables"><span>11.56</span></div>
+      </div>
+      <div class="grp"><b>Exp. 3</b>
+        <div class="sbar dist" style="--ms:11.45;--sd:0.5" tabindex="0" data-tip="Experiment 3, 11.2 kg and pushes|11.45 ± 0.50 ms|596 decision variables"><span>11.45</span></div>
+      </div>
+      <div class="axis"><span style="--ms:0">0</span><span style="--ms:5">5</span><span style="--ms:10">10</span><span style="--ms:15">15 ms</span></div>
+    </div>
+    <div class="tip" hidden></div>
+  </div>
+
+  <h3>Experiment 1: nominal payload</h3>
+  <figure>
+    <img class="fig" src="assets/img/exp1.webp" width="2000" height="1690" alt="Plots for Experiment 1: velocity and payload yaw, ground reaction forces, interaction wrenches, and HOCBF safety functions for agent 1, the payload and agent 2." loading="lazy">
+    <figcaption>Reference and actual CoM velocity of agent 1 with the payload yaw, the optimal ground reaction forces and interaction wrenches, and the HOCBF safety functions for both robots and the payload. Every safety function stays nonnegative, so the robots and the payload stay safe for the whole run. The payload yaw shows the controller turning the payload to pass the obstacles.</figcaption>
+  </figure>
+
+  <h3>Experiment 3: 11.2 kg and pushes</h3>
+  <figure>
+    <img class="fig" src="assets/img/exp3.webp" width="2000" height="1690" alt="Plots for Experiment 3 with the push interval shaded: velocity and payload yaw, forces, interaction wrenches and HOCBF safety functions." loading="lazy">
+    <figcaption>The same quantities with the unmodeled 11.2 kg payload and pushes (shaded). One safety function of agent 2, h<sup>2,6</sup>, dips briefly below zero right after a push, and the controller brings agent 2 back into the safe set.</figcaption>
+  </figure>
+
+  <h3>Paths</h3>
+  <figure>
+    <img class="fig narrow" src="assets/img/trajectories.webp" width="2000" height="1555" alt="Top-down paths of both robots and the payload around circular obstacles with dashed safety regions, for four runs." loading="lazy">
+    <figcaption>Robot and payload CoM paths for Experiments 1, 3 and the two Experiment 4 layouts. Lines between the paths show the rigid bar; circles are obstacles with their safe sets.</figcaption>
+  </figure>
+  <figure>
+    <img class="fig" src="assets/img/snapshots.jpg" width="2831" height="427" alt="Five overhead snapshots of the experiments." loading="lazy">
+    <figcaption>Snapshots: (a) 5 kg, (b) 11.2 kg, (c) 11.2 kg with pushes, (d) and (e) the other layouts.</figcaption>
+  </figure>
+</section>
+
+<!-- ───────────── Cite ───────────── -->
+<section id="cite" class="band">
+  <div class="wrap">
+    <h2>Cite</h2>
+    <div class="bib">
+      <button class="btn copy" type="button" data-copy="#bibtex">Copy BibTeX</button>
+      <pre id="bibtex"><code>@inproceedings{sambhus2026centralized,
+  author    = {Sambhus, Ruturaj S. and Zeng, Yicheng and Mehta, Kapi Ketan and
+               Kim, Jeeseop and Akbari Hamed, Kaveh},
+  title     = {Safety-Critical Centralized Nonlinear {MPC} for Cooperative
+               Payload Transportation by Two Quadrupedal Robots},
+  booktitle = {IEEE Conference on Decision and Control (CDC)},
+  year      = {2026},
+  note      = {arXiv:2604.03200}
+}</code></pre>
+    </div>
+    <h3>Acknowledgment</h3>
+    <p>The work of R. S. Sambhus and K. Akbari Hamed is partially supported by the National Science Foundation under Grant 2423725.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/img/arcol.webp" width="480" alt="ARCOL Lab: Agile Robots for Control, Optimization, and Learning" loading="lazy">
+    <img class="vt" src="assets/img/vt.png" width="751" height="142" alt="Virginia Tech" loading="lazy">
+    <p>Figures are from the paper and clips from its experiment video.</p>
+  </div>
+</footer>
+
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="assets/main.js?v=1"></script>
+</body>
+</html>
